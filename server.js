@@ -6,8 +6,12 @@ const path = require('path');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+const PORT = process.env.PORT || 3001;
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 const rooms = {};
 
@@ -276,6 +280,6 @@ function botTurn(roomId) {
     }
 }
 
-server.listen(3001, () => {
-    console.log('>>> SERVER CHAT EDITION: http://localhost:3001 <<<');
+server.listen(PORT, () => {
+    console.log(`>>> SERVER CHAT EDITION: http://localhost:${PORT} <<<`);
 });
